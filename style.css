@@ -1,0 +1,171 @@
+/* ================================================================
+   Course Registration Form — Web Technologies SP26
+   style.css — Do not modify this file during lectures
+   ================================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  background: #f0f2f5;
+  color: #222;
+  line-height: 1.5;
+}
+
+/* ── Page wrapper ─────────────────────────────────────────── */
+.page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ── University header ────────────────────────────────────── */
+.page-header {
+  background: #1a3a5c;
+  color: white;
+  padding: 18px 24px;
+  border-radius: 8px 8px 0 0;
+}
+.page-header h1  { font-size: 18px; }
+.page-header .sub {
+  font-size: 13px;
+  color: #a8c4e0;
+  margin-top: 3px;
+}
+
+/* ── Two-column grid ──────────────────────────────────────── */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 700px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Shared panel style ───────────────────────────────────── */
+.form-section,
+.recent-section {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  border: 1px solid #dde3ea;
+}
+.form-section h2,
+.recent-section h2 {
+  font-size: 16px;
+  color: #1a3a5c;
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e8edf2;
+}
+
+/* ── Form fields ──────────────────────────────────────────── */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #444;
+  margin-bottom: 4px;
+}
+input, select {
+  padding: 9px 12px;
+  border: 1px solid #ccd0d8;
+  border-radius: 5px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+input:focus, select:focus { border-color: #1a3a5c; }
+input[readonly] {
+  background: #f5f7fa;
+  color: #555;
+  cursor: not-allowed;
+}
+
+/* ── Inline error messages ────────────────────────────────── */
+.error-msg {
+  font-size: 12px;
+  color: #c0392b;
+  margin-top: 4px;
+  min-height: 16px;
+  display: none;
+}
+.error-msg.visible  { display: block; }
+input.input-error,
+select.input-error  {
+  border-color: #c0392b;
+  background: #fff5f5;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.form-actions { display: flex; gap: 10px; margin-top: 18px; }
+button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+button:hover   { opacity: 0.85; }
+#submit-btn    { background: #1a3a5c; color: white; }
+#clear-btn     { background: #e8edf2; color: #333; }
+
+/* ── Registration summary card ────────────────────────────── */
+#summary-box {
+  margin-top: 20px;
+  padding: 16px;
+  background: #eaf4f0;
+  border-left: 4px solid #1a8a5c;
+  border-radius: 4px;
+  font-size: 14px;
+}
+#summary-box h3       { font-size: 14px; margin-bottom: 10px; color: #1a5c3a; }
+#summary-content p    { padding: 4px 0; }
+#summary-content strong { display: inline-block; width: 140px; }
+
+/* ── Recent registrations list ────────────────────────────── */
+.hint      { font-size: 12px; color: #888; margin-bottom: 12px; }
+#reg-list  { list-style: none; }
+.reg-item  {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid #e8edf2;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  transition: background 0.15s;
+}
+.reg-item:hover       { background: #f5f7fb; }
+.item-info            { display: flex; flex-direction: column; gap: 2px; }
+.item-info strong     { font-size: 14px; }
+.item-info span       { font-size: 12px; color: #777; }
+.item-actions         { display: flex; gap: 6px; }
+.btn-edit {
+  padding: 5px 12px; font-size: 12px;
+  background: #e8f0fb; color: #1a3a8c;
+  border: 1px solid #b8ccee; border-radius: 4px; font-weight: normal;
+}
+.btn-delete {
+  padding: 5px 12px; font-size: 12px;
+  background: #fdecea; color: #8c1a1a;
+  border: 1px solid #eebbb8; border-radius: 4px; font-weight: normal;
+}
+
+/* ── Utility ──────────────────────────────────────────────── */
+.hidden { display: none !important; }

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Repeat / Improve Registration — IUB SP26</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <header class="page-header">
+        <h1>The Islamia University of Bahawalpur</h1>
+        <p class="sub">Office of the Controller of Examinations</p>
+        <p class="sub">Course Repeat / Improve Registration &mdash; SP26</p>
+      </header>
+
+      <main class="main-grid">
+        <!-- ══════════════════════════════════════════
+           LEFT PANEL — Registration Form
+           ══════════════════════════════════════════ -->
+        <section class="form-section">
+          <form id="reg-form" novalidate>
+            <h2 id="form-title">New Registration</h2>
+
+            <!-- Registration Number -->
+            <div class="field-group">
+              <label for="reg-no">Registration Number</label>
+              <input
+                type="text"
+                id="reg-no"
+                name="regNo"
+                placeholder="e.g. IUB-BSCS-21-001"
+                autocomplete="off"
+              />
+              <span class="error-msg" id="err-reg-no"></span>
+            </div>
+
+            <!-- Full Name -->
+            <div class="field-group">
+              <label for="full-name">Full Name</label>
+              <input
+                type="text"
+                id="full-name"
+                name="fullName"
+                placeholder="Enter your full name"
+              />
+              <span class="error-msg" id="err-full-name">empty reg</span>
+            </div>
+
+            <!-- Father's Name -->
+            <div class="field-group">
+              <label for="father-name">Father's Name</label>
+              <input
+                type="text"
+                id="father-name"
+                name="fatherName"
+                placeholder="Enter father's name"
+              />
+              <span class="error-msg" id="err-father-name"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="field-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@iub.edu.pk"
+              />
+              <span class="error-msg" id="err-email"></span>
+            </div>
+
+            <!-- Course Dropdown -->
+            <div class="field-group">
+              <label for="course">Select Course</label>
+              <select id="course" name="course">
+                <option value="">-- Select a course --</option>
+                <option value="COSC-3145" data-credits="3">
+                  Web Technologies (COSC-3145) &mdash; 3 Cr Hrs
+                </option>
+                <option value="COSC-2134" data-credits="3">
+                  Data Structures (COSC-2134) &mdash; 3 Cr Hrs
+                </option>
+                <option value="COSC-3121" data-credits="3">
+                  Database Systems (COSC-3121) &mdash; 3 Cr Hrs
+                </option>
+                <option value="COSC-3122" data-credits="3">
+                  Operating Systems (COSC-3122) &mdash; 3 Cr Hrs
+                </option>
+                <option value="MATH-2112" data-credits="2">
+                  Linear Algebra (MATH-2112) &mdash; 2 Cr Hrs
+                </option>
+                <option value="COSC-2111" data-credits="3">
+                  Digital Logic Design (COSC-2111) &mdash; 3 Cr Hrs
+                </option>
+              </select>
+              <span class="error-msg" id="err-course"></span>
+            </div>
+
+            <!-- Credit Hours + Fee (auto-filled) -->
+            <div class="field-row">
+              <div class="field-group">
+                <label for="credit-hours">Credit Hours</label>
+                <input
+                  type="text"
+                  id="credit-hours"
+                  readonly
+                  placeholder="Auto"
+                />
+              </div>
+              <div class="field-group">
+                <label for="fee">Fee (PKR)</label>
+                <input 
+                type="text" 
+                id="fee" 
+                readonly 
+                placeholder="Auto" />
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-actions">
+              <button type="submit" id="submit-btn">Submit Registration</button>
+              <button type="button" id="clear-btn">Clear</button>
+            </div>
+          </form>
+
+          <!-- Registration Summary — hidden until JS shows it -->
+          <div id="summary-box" class="hidden">
+            <h3>Registration Summary</h3>
+            <div id="summary-content"></div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+           RIGHT PANEL — Recent Registrations
+           (used for event delegation demo)
+           ══════════════════════════════════════════ -->
+        <section class="recent-section">
+          <h2>Recent Registrations</h2>
+          <p class="hint">
+            Submitted registrations will appear here. Click Edit or Delete to
+            manage.
+          </p>
+          <ul id="reg-list">
+            // Recent registrations will be added here dynamically
+            <li class="reg-item" data-id="1">
+              <div class="item-info">
+                <strong>Ahmed Ali</strong>
+                <span>Web Technologies &mdash; IUB-BSCS-21-001</span>
+              </div>
+              // Action buttons with data-id for event delegation
+              <div class="item-actions">
+                <button class="btn-edit" data-id="1">Edit</button>
+                <button class="btn-delete" data-id="1">Delete</button>
+              </div>
+            </li>
+            // More dummy entries for demonstration
+            <li class="reg-item" data-id="2">
+              <div class="item-info">
+                <strong>Sara Khan</strong>
+                <span>Data Structures &mdash; IUB-BSCS-22-014</span>
+              </div>
+              // Action buttons with data-id for event delegation
+              <div class="item-actions">
+                <button class="btn-edit" data-id="2">Edit</button>
+                <button class="btn-delete" data-id="2">Delete</button>
+              </div>
+            </li>
+            // Another dummy entry
+            <li class="reg-item" data-id="3">
+              <div class="item-info">
+                <strong>Usman Tariq</strong>
+                <span>Database Systems &mdash; IUB-BSCS-21-033</span>
+              </div>
+              // Action buttons with data-id for event delegation
+              <div class="item-actions">
+                <button class="btn-edit" data-id="3">Edit</button>
+                <button class="btn-delete" data-id="3">Delete</button>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    // Link to the JavaScript file that will handle form logic and event delegation
+    <script src="app.js"></script>
+  </body>
+</html>
